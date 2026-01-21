@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Landing Pages for Multi-Location Brands - Holden Ottolini</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-green: #065f46;
+            --accent-emerald: #10b981;
+            --deep-green: #022c22;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+        body.dark-mode {
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0a;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --border-color: #222222;
+        }
+        body {
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            line-height: 1.7;
+        }
+        header {
+            background: var(--deep-green);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        body.dark-mode header {
+            background: rgba(0, 0, 0, 0.95);
+            border-bottom: 1px solid #222;
+        }
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header-left {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .header-contact a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .header-nav {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .header-nav a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .dark-mode-toggle {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .blog-hero {
+            background: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #065f46 100%);
+            color: white;
+            padding: 10rem 2rem 4rem;
+            margin-top: 60px;
+        }
+        body.dark-mode .blog-hero {
+            background: #000;
+        }
+        .blog-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .blog-tag {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(16, 185, 129, 0.2);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        .blog-hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        .blog-meta {
+            opacity: 0.8;
+            font-size: 1rem;
+        }
+        .blog-content {
+            max-width: 800px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+        .blog-content h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            margin: 3rem 0 1.5rem;
+            color: var(--text-primary);
+        }
+        .blog-content h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+            color: var(--text-primary);
+        }
+        .blog-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+        .blog-content ul, .blog-content ol {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+        .blog-content li {
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+        }
+        .back-link {
+            display: inline-block;
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 700;
+            margin: 3rem 0;
+        }
+        body.dark-mode .back-link {
+            color: white;
+        }
+        footer {
+            background: var(--deep-green);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+        body.dark-mode footer {
+            background: #000;
+            border-top: 1px solid #222;
+        }
+        @media (max-width: 768px) {
+            .header-nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="header-left">
+                <div class="header-contact">
+                    <a href="/cdn-cgi/l/email-protection#c1a9aeada5a4afb2b5a8b3ada8afa681a6aca0a8adefa2aeac"><span class="__cf_email__" data-cfemail="a5cdcac9c1c0cbd6d1ccd7c9cccbc2e5c2c8c4ccc98bc6cac8">[email&#160;protected]</span></a>
+                </div>
+                <ul class="header-nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="work.html">Work</a></li>
+                    <li><a href="skills.html">Skills</a></li>
+                    <li><a href="index.html#blog">Blog</a></li>
+                </ul>
+            </div>
+            <button id="darkModeToggle" class="dark-mode-toggle">
+                <span>🌙</span><span>Dark Mode</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="blog-hero">
+        <div class="blog-hero-content">
+            <span class="blog-tag">Professional</span>
+            <h1>Local Landing Pages for Multi-Location Brands</h1>
+            <div class="blog-meta">By Holden Ottolini • 8 min read</div>
+        </div>
+    </section>
+
+    <article class="blog-content">
+        <p>
+            After building local landing pages for brands with 50-500+ locations, I've seen what separates 
+            the winners from those leaving revenue on the table. Here's what actually works.
+        </p>
+
+        <h2>The Problem with Template Pages</h2>
+        <p>
+            Most multi-location brands make the same mistake: they build one template and replicate it 
+            across all locations with minimal customization. The result? Pages that rank poorly, convert 
+            worse, and fail to capture the nuances of each local market.
+        </p>
+
+        <h2>What High-Performing Local Pages Need</h2>
+        <h3>1. Unique, Location-Specific Content</h3>
+        <p>
+            Google's algorithm is sophisticated enough to detect template spam. Your pages need genuinely 
+            unique content that speaks to the local market. This means:
+        </p>
+        <ul>
+            <li>Local landmarks and neighborhoods referenced naturally</li>
+            <li>Area-specific services or inventory</li>
+            <li>Community involvement and local partnerships</li>
+            <li>Regional terminology and language nuances</li>
+        </ul>
+
+        <h3>2. Technical SEO Fundamentals</h3>
+        <p>
+            You can have the best content in the world, but without proper technical implementation, 
+            you won't rank. Key elements:
+        </p>
+        <ul>
+            <li>Unique title tags and meta descriptions</li>
+            <li>Proper schema markup (LocalBusiness, breadcrumbs)</li>
+            <li>Clean URL structure (/locations/city-state)</li>
+            <li>Internal linking strategy</li>
+            <li>Mobile-first responsive design</li>
+        </ul>
+
+        <h3>3. Conversion-Optimized Layout</h3>
+        <p>
+            Getting traffic is only half the battle. Your pages need to convert visitors into customers:
+        </p>
+        <ul>
+            <li>Clear, prominent calls-to-action</li>
+            <li>Click-to-call functionality</li>
+            <li>Embedded maps with directions</li>
+            <li>Hours, services, and contact info above the fold</li>
+            <li>Social proof (reviews, testimonials)</li>
+        </ul>
+
+        <h2>The Implementation Process</h2>
+        <p>
+            Building 500 unique local pages isn't about manually writing each one. It's about creating 
+            a scalable system that allows for customization while maintaining efficiency.
+        </p>
+
+        <h3>Step 1: Data Structure</h3>
+        <p>
+            Start with a robust data model. Every location needs:
+        </p>
+        <ul>
+            <li>Complete address and contact information</li>
+            <li>Hours of operation (with holiday exceptions)</li>
+            <li>Services offered at that specific location</li>
+            <li>Staff profiles and photos</li>
+            <li>Local promotions and events</li>
+        </ul>
+
+        <h3>Step 2: Content Framework</h3>
+        <p>
+            Develop templates that allow for customization without requiring manual work for every location. 
+            Use dynamic content blocks that pull from your data layer and can be overridden when needed.
+        </p>
+
+        <h3>Step 3: Review & Optimization</h3>
+        <p>
+            Launch with your base implementation, then continuously optimize based on performance data. 
+            Focus on your highest-traffic or highest-revenue locations first.
+        </p>
+
+        <h2>Common Pitfalls to Avoid</h2>
+        <ul>
+            <li><strong>Duplicate Content:</strong> Even minor variations across pages can trigger penalties</li>
+            <li><strong>Thin Content:</strong> Pages with &lt;300 words rarely rank well</li>
+            <li><strong>Inconsistent NAP:</strong> Name, Address, Phone must match everywhere</li>
+            <li><strong>Slow Load Times:</strong> Page speed directly impacts both rankings and conversions</li>
+            <li><strong>Poor Mobile Experience:</strong> 60%+ of searches are mobile</li>
+        </ul>
+
+        <h2>The Bottom Line</h2>
+        <p>
+            Local landing pages are the foundation of any multi-location digital strategy. Done right, 
+            they drive organic traffic, improve local search visibility, and convert browsers into customers. 
+            Done wrong, they're a waste of development resources and a drag on your overall SEO.
+        </p>
+        <p>
+            The brands that win in local search treat each location as a unique business with its own 
+            digital presence, while maintaining the operational efficiency of a centralized system.
+        </p>
+
+        <a href="index.html#blog" class="back-link">← Back to Blog</a>
+    </article>
+
+    <footer>
+        <p>&copy; 2026 Holden Stirling Ottolini. All rights reserved.</p>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        if (darkModeToggle) {
+            darkModeToggle.addEventListener('click', () => {
+                const isDark = body.classList.toggle('dark-mode');
+                darkModeToggle.innerHTML = isDark ? '<span>☀️</span><span>Light Mode</span>' : '<span>🌙</span><span>Dark Mode</span>';
+                localStorage.setItem('darkMode', isDark);
+            });
+  
